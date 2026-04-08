@@ -1,0 +1,184 @@
+/*
+Theme Name: Blackwood Timber
+Theme URI: https://blackwoodtimber.example
+Author: Wildan M
+Description: Custom WordPress theme for Blackwood Timber, a specialty hardwood supplier. Uses ACF flexible content to power a block-based editing experience with a scalable CMS and built-in technical SEO.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.1
+License: MIT
+Text Domain: blackwood-timber
+*/
+
+/* Design tokens */
+:root {
+  --color-ink: #1a1310;
+  --color-ink-muted: #5a4a42;
+  --color-canvas: #faf7f2;
+  --color-accent: #8a5a2b;
+  --color-accent-dark: #6b4420;
+  --color-rule: #e8dfd3;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+  --container: 72rem;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  font-feature-settings: "kern", "liga";
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-2);
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
+h3 { font-size: 1.375rem; }
+
+p { margin: 0 0 var(--space-2); }
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.section {
+  padding: var(--space-6) 0;
+}
+
+.section--tight { padding: var(--space-5) 0; }
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.button:hover { background: var(--color-accent-dark); color: #fff; }
+
+/* Hero */
+.hero {
+  padding: var(--space-6) 0;
+  background: #fff;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hero__lead {
+  font-size: 1.125rem;
+  color: var(--color-ink-muted);
+  max-width: 38rem;
+  margin-bottom: var(--space-3);
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.product-card__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: var(--space-1);
+}
+
+/* Spec table */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: var(--space-2);
+  text-align: left;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.spec-table th {
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  width: 40%;
+}
+
+/* FAQ */
+.faq__item {
+  border-bottom: 1px solid var(--color-rule);
+  padding: var(--space-3) 0;
+}
+
+.faq__question {
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__question::-webkit-details-marker { display: none; }
+
+/* Footer */
+.site-footer {
+  padding: var(--space-5) 0 var(--space-3);
+  background: var(--color-ink);
+  color: #c9bfb3;
+}
+
+.site-footer a { color: #fff; border-bottom-color: transparent; }
